@@ -8,20 +8,28 @@ import Footer from './components/Footer';
 import ShopPage from './components/ShopPage';
 
 function App() {
+  // State to track number of items in cart
   const [cartCount, setCartCount] = useState(3);
+  
+  // State to track current page (home or shop)
   const [currentPage, setCurrentPage] = useState('home');
 
+  // Function to handle adding items to cart
   const handleAddToCart = (productId: number) => {
     setCartCount(prev => prev + 1);
   };
 
+  // Function to handle navigation between pages
   const handleNavigation = (page: string) => {
     setCurrentPage(page);
   };
 
   return (
     <div className="App">
+      {/* Header is always visible */}
       <Header cartCount={cartCount} onNavigation={handleNavigation} />
+      
+      {/* Conditional rendering based on current page */}
       {currentPage === 'home' ? (
         <>
           <Hero />
@@ -39,6 +47,8 @@ function App() {
           <Newsletter />
         </>
       )}
+      
+      {/* Footer is always visible */}
       <Footer />
     </div>
   );
