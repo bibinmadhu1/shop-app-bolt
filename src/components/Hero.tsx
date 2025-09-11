@@ -7,7 +7,16 @@ const Hero: React.FC = () => {
         <div className="hero-content">
           <h1>Elevate Your Style with Our New Collection</h1>
           <p>Discover the latest trends and exclusive pieces that will transform your wardrobe and boost your confidence.</p>
-          <a href="#" className="btn">Shop Now</a>
+            <button
+            className="btn"
+            onClick={() => {
+              if (typeof window !== 'undefined' && window.dispatchEvent) {
+              window.dispatchEvent(new CustomEvent('heroAction', { detail: 'Shop' }));
+              }
+            }}
+            >
+            Shop Now
+            </button>
         </div>
       </div>
       <div className="hero-image">

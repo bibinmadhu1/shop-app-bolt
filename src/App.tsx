@@ -18,7 +18,20 @@ function App() {
   const handleAddToCart = (productId: number) => {
     setCartCount(prev => prev + 1);
   };
+  // Listen for 'heroAction' custom event from Hero.tsx
+  React.useEffect(() => {
+    const handleHeroAction = (event: CustomEvent) => {
+      if (event.detail === 'Shop') {
+        setCurrentPage('shop');
+      }
+    };
 
+    window.addEventListener('heroAction', handleHeroAction as EventListener);
+
+    return () => {
+      window.removeEventListener('heroAction', handleHeroAction as EventListener);
+    };
+  }, []);
   // Function to handle navigation between pages
   const handleNavigation = (page: string) => {
     setCurrentPage(page);
